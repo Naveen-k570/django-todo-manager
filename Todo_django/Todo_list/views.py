@@ -92,7 +92,11 @@ from .models import Task
 from .forms import TaskForm
 
 
+# Display tasks and add new tasks
 def index(request):
+
+    if not request.user.is_authenticated:
+        return redirect('login')
 
     tasks = Task.objects.filter(
         user=request.user
@@ -118,8 +122,17 @@ def index(request):
     return render(request, 'index.html', context)
 
 
+# Update an existing task
 def updateTask(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+
+    if not request.user.is_authenticated:
+        return redirect('login')
+
+    task = get_object_or_404(
+        Task,
+        pk=pk,
+        user=request.user
+    )
 
     if request.method == 'POST':
         form = TaskForm(request.POST, instance=task)
@@ -130,20 +143,39 @@ def updateTask(request, pk):
     else:
         form = TaskForm(instance=task)
 
-    return render(request, 'update.html', {'form': form})
+    context = {
+        'form': form
+    }
+
+    return render(request, 'update.html', context)
 
 
+# Delete an existing task
 def deleteTask(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+
+    if not request.user.is_authenticated:
+        return redirect('login')
+
+    task = get_object_or_404(
+        Task,
+        pk=pk,
+        user=request.user
+    )
 
     if request.method == 'POST':
         task.delete()
         return redirect('list')
 
-    return render(request, 'delete.html', {'task': task})
+    context = {
+        'task': task
+    }
+
+    return render(request, 'delete.html', context)
 
 
+# Register a new user
 def register(request):
+
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
 
@@ -156,7 +188,9 @@ def register(request):
     return render(request, 'register.html', {'form': form})
 
 
+# Login an existing user
 def login_view(request):
+
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
 
@@ -170,6 +204,11 @@ def login_view(request):
     return render(request, 'login.html', {'form': form})
 
 
+# Logout the logged-in user
 def logout_view(request):
-    logout(request)
-    return redirect('login')
+
+    if request.method == 'POST':
+        logout(request)
+        return redirect('login')
+
+    return redirect('list')

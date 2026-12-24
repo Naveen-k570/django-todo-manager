@@ -14,3 +14,4 @@ Todo_django/db.sqlite3
 
 # VS Code settings
 .vscode/
+Todo_django/staticfiles/
