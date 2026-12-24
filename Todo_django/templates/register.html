@@ -1,0 +1,70 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register Account{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Create Your Account</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}" >
+                Username
+            </label>
+
+            {{ form.username }}
+
+            {% for error in form.username.errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password1.id_for_label }}">
+                Password
+            </label>
+
+            {{ form.password1 }}
+
+            {% for error in form.password1.errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password2.id_for_label }}">
+                Confirm Password
+            </label>
+
+            {{ form.password2 }}
+
+            {% for error in form.password2.errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-top: 20px;">
+    <button type="submit" class="btn btn-primary">
+        Register
+    </button>
+        </div>
+
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        Already have an account?
+
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+# Virtual environment
+todo/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Django database
+Todo_django/db.sqlite3
+
+# Environment variables
+.env
+
+# VS Code settings
+.vscode/

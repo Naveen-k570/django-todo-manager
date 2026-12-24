@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My To-Do App{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Navigation bar -->
+    <div class="navbar">
+
+        <div>
+            Welcome, {{ request.user.username }}!
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </div>
+
+    <h2>My To-Do List</h2>
+
+    <!-- Add task form -->
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.title }}
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h3>Your Tasks</h3>
+
+    <!-- Display tasks -->
+    {% for task in tasks %}
+
+        <div class="task">
+
+            <div class="task-content">
+
+                <span class="task-title">
+
+                    {% if task.completed %}
+                        <del>{{ task.title }}</del>
+                    {% else %}
+                        {{ task.title }}
+                    {% endif %}
+
+                </span>
+
+                <!-- Edit and Delete buttons -->
+                <div class="task-actions">
+
+                    <a href="{% url 'update_task' task.id %}" class="edit-btn">
+                        ✏️ Edit
+                    </a>
+
+                    <a href="{% url 'delete_task' task.id %}" class="delete-btn">
+                        🗑️ Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p class="empty">
+            No tasks available. Add your first task!
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
